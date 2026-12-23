@@ -7,6 +7,7 @@ import platform
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -247,6 +248,7 @@ def build_sdk_package(
 
 def build_gst_package(engine, distribution, rebuild_images, output_dir):
     args = [
+        sys.executable,
         GST_PLUGIN_ROOT / "build_distribution_debs.py",
         "--engine",
         engine,
